@@ -1,0 +1,76 @@
+# {{ project_name }}
+
+A project built with [Sheath](https://github.com/evanwrm/sheath) - typed abstraction layer for Nix.
+
+## Quick Start
+
+```bash
+# Clone and enter devshell
+git clone https://github.com/YOUR_ORG/{{ project_name }}.git
+cd {{ project_name }}
+nix develop
+
+# Initialize
+sheath init
+
+# Start services
+sheath up
+```
+
+## Project Structure
+
+```
+{{ project_name }}/
+├── proto/              # Protobuf schemas
+├── _profiles/          # Devenv profiles
+├── _flake/             # Flake modules
+├── src/                # Source code
+│   ├── python/         # Python CLI
+│   └── pipeline/       # Dagster jobs
+├── sheath.textproto    # Project configuration
+└── flake.nix           # Nix flake
+```
+
+## Commands
+
+| Command | Description |
+|:--------|:------------|
+| `sheath init` | Initialize project |
+| `sheath up` | Start development services |
+| `sheath run <job>` | Execute a Dagster job |
+| `sheath status` | Show project status |
+
+## Configuration
+
+Edit `sheath.textproto` to configure your project:
+
+```textproto
+identity {
+  project_name: "{{ project_name }}"
+  version: "{{ version }}"
+}
+```
+
+## Development
+
+```bash
+# Enter devshell
+nix develop
+
+# Start services (Zot + Dagster)
+sheath up
+
+# Run proto pipeline
+sheath run buf_pipeline
+
+# Check status
+sheath status
+```
+
+## License
+
+{{ license | default("MIT") }}
+
+---
+
+*Built with [Sheath](https://github.com/evanwrm/sheath) v{{ sheath_version | default("0.1.0") }}*

@@ -1,0 +1,21 @@
+{
+  "distSpecVersion": "1.1.0",
+  "storage": {
+    "rootDirectory": ".devenv/state/zot",
+    "gc": true,
+    "gcDelay": "1h"
+  },
+  "http": {
+    "address": "127.0.0.1",
+    "port": "5000"
+  },
+  "log": {
+    "level": "info"
+  },
+  "extensions": {
+    "metrics": {
+        "address": "127.0.0.1",
+        "port": "9100"
+    }
+  }
+}

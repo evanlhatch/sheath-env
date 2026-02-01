@@ -1,0 +1,63 @@
+# {{ project_name }} Configuration
+# Customize this file for your project.
+
+identity {
+  project_id: ""  # Run: uuidgen
+  project_name: "{{ project_name | default('my-project') }}"
+  version: "{{ version | default('0.1.0') }}"
+}
+
+resources {
+  vcs {
+    system: VCS_SYSTEM_JJ
+    repository_url: "github.com/YOUR_ORG/{{ project_name }}"
+    default_bookmark: "main"
+  }
+  
+  artifact {
+    endpoint: "localhost:5000"
+    local: true
+    namespace: "{{ project_name | lower | replace('-', '_') }}"
+  }
+  
+  llm {
+    directory: ".llm-logs"
+    capture_mode: LLM_LOG_CAPTURE_FULL
+  }
+}
+
+services {
+  registry {
+    enabled: true
+    zot {
+      version: "{{ zot_version | default('2.1.14') }}"
+      minimal: true
+      port: 5000
+      storage_path: ".devenv/state/zot"
+    }
+  }
+  
+  pipeline {
+    enabled: true
+    dagster {
+      webserver_port: 3000
+      webserver_enabled: false
+      storage_path: ".devenv/state/dagster"
+    }
+  }
+}
+
+profiles {
+  name: "base"
+  enabled: true
+}
+
+profiles {
+  name: "proto"
+  enabled: true
+}
+
+targets {
+  name: "default"
+  systems: ["x86_64-linux", "aarch64-linux"]
+}

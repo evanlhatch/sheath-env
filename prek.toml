@@ -1,0 +1,8 @@
+[hooks.format]
+command = "treefmt"
+files = ["*.nix", "**/*.nix", "*.py", "**/*.py", "*.json", "*.yaml", "*.yml", "*.md", "*.proto", "proto/**/*.proto"]
+
+[hooks.lint-proto]
+command = "buf"
+args = ["lint"]
+files = ["proto/**/*.proto"]

@@ -1,0 +1,21 @@
+[global]
+excludes = ["gen/**", ".devenv/**", "result/**"]
+
+[formatter.nix]
+command = "nixfmt"
+includes = ["*.nix", "**/*.nix"]
+
+[formatter.dprint]
+command = "dprint"
+options = ["fmt"]
+includes = ["*.json", "*.yaml", "*.yml", "*.md", "*.toml", "*.css", "*.scss", "*.html", "*.kdl"]
+
+[formatter.python]
+command = "ruff"
+options = ["format"]
+includes = ["*.py", "**/*.py"]
+
+[formatter.proto]
+command = "buf"
+options = ["format", "-w"]
+includes = ["proto/**/*.proto"]
